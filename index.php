@@ -19,7 +19,7 @@ require_once './functions.php';
         <div class="container">
 
 
-            <h1>Password: <?php echo $length != 0 ? generatePassword($length) : "" ?></h1>
+            <h1>Genera una Password</h1>
 
             <form action="">
                 <div class="mb-3">

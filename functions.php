@@ -29,7 +29,7 @@ function getSpecialChar()
     return $chars[$random];
 }
 
-function generatePassword(int $length = 4): string
+function generatePassword(int $length = 4)
 {
 
     $password = "";
@@ -57,5 +57,11 @@ function generatePassword(int $length = 4): string
         }
     }
 
-    return $password;
+    session_start();
+    $_SESSION['password'] = $password;
+    header("Location: ./result.php");
+}
+
+if ($length != 0) {
+    generatePassword($length);
 }
