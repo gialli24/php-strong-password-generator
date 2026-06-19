@@ -2,66 +2,52 @@
 
 $length = (isset($_GET['password_length']) && is_numeric($_GET['password_length']) && $_GET['password_length'] >= 4) ? $_GET['password_length'] : 0;
 
-function getLowerCase()
-{
-    $lowers = "abcdefghijklmnopqrstuvwxyz";
+$error = "";
 
-    $random = rand(0, strlen($lowers) - 1);
+if ($length != 0) {
 
-    return $lowers[$random];
-}
+    if (!isset($_GET["letters"]) && !isset($_GET["numbers"]) && !isset($_GET["specialChars"])) {
+        $error = "La password deve contenere almeno una delle scelte sottostanti.";
+        return;
+    }
 
-function getUpperCase()
-{
-    $uppers = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    $letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    $numbers = "0123456789";
+    $specialChars = "!£$%&/()=?^[]*.,:;-_|\<>*-+§°ç{}";
 
-    $random = rand(0, strlen($uppers) - 1);
+    $chars = "";
 
-    return $uppers[$random];
-}
+    if (isset($_GET["letters"]) && $_GET["letters"] == "on") {
+        $chars .= $letters;
+    }
 
-function getSpecialChar()
-{
-    $chars = "!#$%&'()*+,-./:;<=>?@[\]^_{|}~";
+    if (isset($_GET["numbers"]) && $_GET["numbers"] == "on") {
+        $chars .= $numbers;
+    }
 
-    $random = rand(0, strlen($chars) - 1);
-
-    return $chars[$random];
-}
-
-function generatePassword(int $length = 4)
-{
+    if (isset($_GET["specialChars"]) && $_GET["specialChars"] == "on") {
+        $chars .= $specialChars;
+    }
 
     $password = "";
 
     for ($i = 0; $i < $length; $i++) {
-        $random = rand(1, 4);
+        $newChar = "";
 
-        switch ($random) {
-            case 1: {
-                    $password .= getUpperCase();
-                    break;
-                }
-            case 2: {
-                    $password .= getLowerCase();
-                    break;
-                }
-            case 3: {
-                    $password .= rand(0, 9);
-                    break;
-                }
-            case 4: {
-                    $password .= getSpecialChar();
-                    break;
-                }
+        if (!isset($_GET['duplicates']) || $_GET["duplicates"] != "on") {
+            do {
+                $rand = rand(0, strlen($chars) - 1);
+                $newChar = $chars[$rand];
+            } while (str_contains(strtolower($password), strtolower($newChar)));
+        } else {
+            $rand = rand(0, strlen($chars) - 1);
+            $newChar = $chars[$rand];
         }
+
+        $password .= $newChar;
     }
 
     session_start();
     $_SESSION['password'] = $password;
     header("Location: ./result.php");
-}
-
-if ($length != 0) {
-    generatePassword($length);
 }

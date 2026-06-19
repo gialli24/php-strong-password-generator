@@ -16,18 +16,43 @@ require_once './functions.php';
 <body>
     <main class="app-main">
 
-        <div class="container">
+        <div class="container mt-4">
 
+            <?php if ($error != "") { ?>
+                <div class="alert alert-danger" role="alert">
+                    <?php echo $error; ?>
+                </div>
+            <?php  } ?>
 
             <h1>Genera una Password</h1>
 
-            <form action="">
-                <div class="mb-3">
+            <form action="" class="d-flex flex-column gap-4">
+                <div class="">
                     <label for="password_length" class="form-label">Lunghezza</label>
                     <input type="number" class="form-control" name="password_length" min=4 value="4">
                 </div>
 
-                <button type="submit" class="btn btn-primary">Genera</button>
+                <div class="row row-cols-2">
+
+                    <div>
+                        <input type="checkbox" class="btn-check" id="btncheck4" name="duplicates" checked>
+                        <label class="btn btn-outline-primary" for="btncheck4">Ripetizioni</label>
+                    </div>
+
+                    <div class="btn-group" role="group" aria-label="Basic checkbox toggle button group">
+                        <input type="checkbox" class="btn-check" id="btncheck1" name="letters" checked>
+                        <label class="btn btn-outline-primary" for="btncheck1">Lettere</label>
+
+                        <input type="checkbox" class="btn-check" id="btncheck2" name="numbers" checked>
+                        <label class="btn btn-outline-primary" for="btncheck2">Numeri</label>
+
+                        <input type="checkbox" class="btn-check" id="btncheck3" name="specialChars">
+                        <label class="btn btn-outline-primary" for="btncheck3">Caratteri Speciali</label>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary py-4">Genera</button>
             </form>
 
         </div>
